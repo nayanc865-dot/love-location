@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Location ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#180b25,#47164d,#160d28);
+ color:white;text-align:center;padding:25px 16px;
+}
+.container{max-width:420px;margin:auto}
+h1{font-size:32px;color:#ff9acb;margin:20px 0 8px}
+.subtitle{color:#e7c8e8}
+.card{
+ background:#ffffff12;border:1px solid #ffffff25;
+ border-radius:22px;padding:22px;margin:20px 0;
+}
+.names{font-size:23px;font-weight:bold;margin:12px}
+.heart{color:#ff75b8}
+button{
+ width:100%;padding:15px;margin:8px 0;
+ border:0;border-radius:14px;font-size:16px;
+ font-weight:bold;cursor:pointer;
+ background:linear-gradient(90deg,#ff70ae,#a66bff);
+ color:white;
+}
+button.secondary{background:#ffffff20}
+#status{color:#ffc3df;margin:15px 0}
+#location{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+small{color:#cdb9d5}
+</style>
+</head>
+<body>
+<div class="container">
+ <h1>Love Location ❤️</h1>
+ <p class="subtitle">Two hearts, one little world 🌍</p>
+
+ <div class="card">
+  <div class="names">Nayan <span class="heart">❤️</span> Mahi</div>
+  <p>Our little private space</p>
+  <p id="status">Location sharing is OFF</p>
+  <button onclick="startSharing()">📍 Start Sharing My Location</button>
+  <button class="secondary" onclick="stopSharing()">Stop Sharing</button>
+  <button class="secondary" onclick="shareLocation()">Send My Location</button>
+  <div id="location">Your location will appear here.</div>
+ </div>
+
+ <small>Location is accessed only after you press Start Sharing.</small>
+ <p><small>Made with ❤️ for Nayan & Mahi</small></p>
+</div>
+<script>
+let watchId=null;
+let currentLink="";
+
+function startSharing(){
+ if(!navigator.geolocation){
+  document.getElementById("status").textContent="Location not supported.";
+  return;
+ }
+ document.getElementById("status").textContent="Waiting for permission...";
+ watchId=navigator.geolocation.watchPosition(pos=>{
+  const lat=pos.coords.latitude;
+  const lon=pos.coords.longitude;
+  currentLink="https://www.google.com/maps?q="+lat+","+lon;
+  document.getElementById("status").textContent="Your location is active ❤️";
+  document.getElementById("location").textContent=
+   "Latitude: "+lat.toFixed(5)+" | Longitude: "+lon.toFixed(5);
+ },err=>{
+  document.getElementById("status").textContent="Please allow location permission.";
+ },{enableHighAccuracy:true});
+}
+function stopSharing(){
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+ watchId=null;
+ currentLink="";
+ document.getElementById("status").textContent="Location sharing is OFF";
+ document.getElementById("location").textContent="Sharing stopped.";
+}
+function shareLocation(){
+ if(!currentLink){alert("Start sharing first!");return;}
+ if(navigator.share){
+  navigator.share({title:"My Location ❤️",url:currentLink});
+ }else{
+  window.open(currentLink,"_blank");
+ }
+}
+</script>
+</body>
+</html>
